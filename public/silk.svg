@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter>
+ <linearGradient id="silk" x2="35%" y2="100%"><stop stop-color="#1c270d"/><stop offset=".5" stop-color="#304519"/><stop offset="1" stop-color="#203900"/></linearGradient>
+</defs>
+<rect width="640" height="360" fill="black"/>
+<path d="M0 0H640V52Q470 2 320 115C212 199 215 140 70 256Q35 260 0 254Z" fill="#010c00"/>
+<g filter="url(#soft)">
+<path d="M-30 -40H430C260 30 220 240 -40 147Z" fill="url(#silk)"/>
+<path d="M-20 -22H330Q135 76 -20 16Z" fill="#213012"/>
+<path d="M275 155Q480 -10 680 60V96C473 63 433 155 275 155" fill="#101905"/>
+<path d="M-40 316C104 314 164 157 237 288Q285 367 348 373" fill="none" stroke="#132405" stroke-width="15"/>
+<path d="M323 400Q482 178 682 113V400Z" fill="#172506"/>
+<path d="M469 391Q507 228 661 143" fill="none" stroke="#233600" stroke-width="26"/>
+</g></svg>
