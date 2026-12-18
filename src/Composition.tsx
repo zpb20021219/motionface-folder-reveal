@@ -186,16 +186,28 @@ export const FolderReveal = () => {
         >
           {files.map(({ keys, title, ext }) => {
             if (f < keys[0][0]) return null;
-            const read = (n: number) =>
+            const read = (n: number, at = f) =>
               track(
-                f,
+                at,
                 keys.map((k) => k[0]),
                 keys.map((k) => k[n]),
               );
+            // Approximate shutter integration from the local velocity.
+            const blurX = Math.abs(read(1, f + 1) - read(1, f - 1)) * 0.105;
+            const blurY = Math.abs(read(2, f + 1) - read(2, f - 1)) * 0.105;
+            const moving = blurX + blurY > 0.3;
             const finish = keys[keys.length - 1][0];
             return (
               <g key={ext} transform={`translate(${read(1)} ${read(2)})`}>
-                <g transform={`scale(${read(3) / 168})`}>
+                {moving && (
+                  <filter id={ext}>
+                    <feGaussianBlur stdDeviation={`${blurX} ${blurY}`} />
+                  </filter>
+                )}
+                <g
+                  filter={moving ? `url(#${ext})` : undefined}
+                  transform={`scale(${read(3) / 168})`}
+                >
                   <Sheet ext={ext} />
                 </g>
                 <text
